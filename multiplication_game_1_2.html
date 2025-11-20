@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة جدول الضرب في 2</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        html {
+            height: 100%;
+        }
+        
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+        }
+        
+        .title {
+            color: #4a5568;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .score {
+            background: linear-gradient(45deg, #48bb78, #38a169);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .question-area {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 3px solid #e2e8f0;
+        }
+        
+        .question {
+            font-size: 3rem;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .visual-grid {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .grid-container {
+            display: grid;
+            gap: 8px;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 2px dashed #cbd5e0;
+        }
+        
+        .grid-dot {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #4299e1, #3182ce);
+            border-radius: 50%;
+            animation: popIn 0.3s ease-out;
+            box-shadow: 0 2px 4px rgba(66, 153, 225, 0.3);
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .multiplication-sentence {
+            font-size: 1.5rem;
+            color: #4a5568;
+            margin: 10px 0;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .grid-explanation {
+            font-size: 1.1rem;
+            color: #718096;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .answer-input {
+            font-size: 2rem;
+            padding: 15px;
+            border: 3px solid #cbd5e0;
+            border-radius: 10px;
+            text-align: center;
+            width: 120px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .answer-input:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(45deg, #4299e1, #3182ce);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s.ease;
+            font-weight: bold;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(66, 153, 225, 0.3);
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .correct {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 2px solid #9ae6b4;
+        }
+        
+        .incorrect {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 2px solid #fc8181;
+        }
+        
+        .next-btn {
+            background: linear-gradient(45deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(72, 187, 120, 0.3);
+        }
+        
+        .restart-btn {
+            background: linear-gradient(45deg, #ed8936, #dd6b20);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(237, 137, 54, 0.3);
+        }
+        
+        .restart-btn:hover {
+            transform: rotate(180deg) scale(1.1);
+            box-shadow: 0 6px 12px rgba(237, 137, 54, 0.4);
+        }
+        
+        .celebration {
+            font-size: 2rem;
+            animation: bounce 0.6s ease-in-out;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 60%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            80% { transform: translateY(-10px); }
+        }
+        
+        .progress-bar {
+            background: #e2e8f0;
+            height: 10px;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(45deg, #4299e1, #3182ce);
+            height: 100%;
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+        
+        .table-btn {
+            background: linear-gradient(45deg, #e2e8f0, #cbd5e0);
+            color: #4a5568;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s.ease;
+            font-weight: bold;
+            border: 2px solid transparent;
+        }
+        
+        .table-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .table-btn.active {
+            background: linear-gradient(45deg, #4299e1, #3182ce);
+            color: white;
+            border-color: #2b6cb0;
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+        }
+        
+        @media (max-width: 600px) {
+            .game-container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 2.5rem;
+            }
+            
+            .answer-input {
+                font-size: 1.5rem;
+                width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="game-container">
+        <header class="header">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <img src="https://j.top4top.io/p_3581mqu6i1.png" alt="شعار اللعبة" style="width: 60px; height: 60px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" onerror="this.src=''; this.alt='فشل تحميل الشعار'; this.style.display='none';">
+                    <h1 class="title" style="margin: 0;">🎯 لعبة جدول الضرب</h1>
+                </div>
+                <button class="restart-btn" id="restartBtn" title="إعادة اللعبة">
+                    🔄
+                </button>
+            </div>
+            
+            <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;">
+                <button class="table-btn active" id="table1Btn" data-table="1">جدول ١</button>
+                <button class="table-btn" id="table2Btn" data-table="2">جدول ٢</button>
+            </div>
+            <div class="score">النقاط: <span id="score">٠</span></div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </header>
+        
+        <section class="question-area">
+            <div class="question" id="question">٢ × ٣ = ؟</div>
+            
+            <div class="visual-grid" id="visualGrid">
+                <div class="multiplication-sentence" id="multiplicationSentence">
+                    صفان × ٣ في كل صف = ٦ كرات
+                </div>
+                <div class="grid-container" id="gridContainer">
+                    <!-- سيتم إنشاء النقاط هنا بواسطة JavaScript -->
+                </div>
+                <div class="grid-explanation" id="gridExplanation">
+                    عد جميع الكرات للحصول على الإجابة!
+                </div>
+            </div>
+            
+            <input type="number" id="answerInput" class="answer-input" placeholder="؟" aria-label="أدخل الإجابة">
+            <button class="submit-btn" id="submitBtn">تحقق من الإجابة</button>
+        </section>
+        
+        <div class="feedback" id="feedback"></div>
+        
+        <footer style="margin-top: 30px; padding: 20px; background: linear-gradient(45deg, #f7fafc, #edf2f7); border-radius: 15px; border: 2px solid #e2e8f0;">
+            <div style="text-align: center; color: #4a5568; font-size: 0.9rem; line-height: 1.6;">
+                <div style="font-weight: bold; color: #2d3748; margin-bottom: 8px;">
+                    🎨 تصميم: أ. فاطمة هزازي
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 5px; font-size: 0.85rem; color: #718096;">
+                    <div>📚 ملتقى معلمي ومعلمات الرياضيات</div>
+                    <div>💡 ملتقى التعليم التفاعلي</div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        class MultiplicationGame {
+            constructor() {
+                this.score = 0;
+                this.currentQuestion = 1;
+                this.totalQuestions = 10;
+                this.currentAnswer = 0;
+                this.currentMultiplier = 0;
+                this.currentTable = 1;
+                
+                this.scoreElement = document.getElementById('score');
+                this.questionElement = document.getElementById('question');
+                this.answerInput = document.getElementById('answerInput');
+                this.submitBtn = document.getElementById('submitBtn');
+                this.feedbackElement = document.getElementById('feedback');
+                this.progressBar = document.getElementById('progressBar');
+                this.gridContainer = document.getElementById('gridContainer');
+                this.multiplicationSentence = document.getElementById('multiplicationSentence');
+                this.gridExplanation = document.getElementById('gridExplanation');
+                
+                this.init();
+            }
+            
+            toArabicNumerals(num) {
+                const arabicNumerals = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+                return num.toString().replace(/[0-9]/g, digit => arabicNumerals[parseInt(digit)]);
+            }
+            
+            fromArabicNumerals(str) {
+                const englishNumerals = {'٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'};
+                return str.replace(/[٠-٩]/g, digit => englishNumerals[digit]);
+            }
+            
+            init() {
+                this.generateQuestion();
+                this.submitBtn.addEventListener('click', () => this.checkAnswer());
+                this.answerInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.checkAnswer();
+                });
+                
+                document.getElementById('restartBtn').addEventListener('click', () => this.restartGame());
+                
+                document.getElementById('table1Btn').addEventListener('click', () => this.switchTable(1));
+                document.getElementById('table2Btn').addEventListener('click', () => this.switchTable(2));
+                
+                this.answerInput.focus();
+            }
+            
+            generateQuestion() {
+                const multiplier = Math.floor(Math.random() * 10) + 1;
+                this.currentMultiplier = multiplier;
+                this.currentAnswer = this.currentTable * multiplier;
+                this.questionElement.textContent = `${this.toArabicNumerals(this.currentTable)} × ${this.toArabicNumerals(multiplier)} = ؟`;
+                this.createVisualGrid(this.currentTable, multiplier);
+                this.answerInput.value = '';
+                this.answerInput.focus();
+                this.updateProgress();
+            }
+            
+            createVisualGrid(rows, cols) {
+                this.gridContainer.innerHTML = '';
+                this.gridContainer.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+                this.gridContainer.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+                
+                for (let i = 0; i < rows * cols; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = 'grid-dot';
+                    dot.style.animationDelay = `${i * 0.05}s`;
+                    this.gridContainer.appendChild(dot);
+                }
+                
+                this.multiplicationSentence.textContent =
+                    `${this.toArabicNumerals(rows)} صفوف × ${this.toArabicNumerals(cols)} في كل صف = ${this.toArabicNumerals(rows * cols)} كرة`;
+                this.gridExplanation.textContent = 'عد جميع الكرات للحصول على الإجابة!';
+            }
+            
+            checkAnswer() {
+                const convertedInput = this.fromArabicNumerals(this.answerInput.value);
+                const userAnswer = parseInt(convertedInput);
+                
+                if (isNaN(userAnswer)) {
+                    this.showFeedback('يرجى إدخال رقم صحيح! 🤔', 'incorrect');
+                    return;
+                }
+                
+                if (userAnswer === this.currentAnswer) {
+                    this.score += 10;
+                    this.scoreElement.textContent = this.toArabicNumerals(this.score);
+                    this.showFeedback('🎉 ممتاز! إجابة صحيحة!', 'correct', true);
+                } else {
+                    this.showFeedback(`❌ خطأ! الإجابة الصحيحة هي ${this.toArabicNumerals(this.currentAnswer)}`, 'incorrect');
+                }
+                
+                this.currentQuestion++;
+                
+                if (this.currentQuestion <= this.totalQuestions) {
+                    setTimeout(() => {
+                        this.generateQuestion();
+                        this.clearFeedback();
+                    }, 1500);
+                } else {
+                    setTimeout(() => this.endGame(), 1500);
+                }
+            }
+            
+            showFeedback(message, type, celebration = false) {
+                this.feedbackElement.textContent = message;
+                this.feedbackElement.className = `feedback ${type}`;
+                if (celebration) this.feedbackElement.classList.add('celebration');
+                this.submitBtn.disabled = true;
+                this.answerInput.disabled = true;
+            }
+            
+            clearFeedback() {
+                this.feedbackElement.textContent = '';
+                this.feedbackElement.className = 'feedback';
+                this.submitBtn.disabled = false;
+                this.answerInput.disabled = false;
+            }
+            
+            updateProgress() {
+                const progress = ((this.currentQuestion - 1) / this.totalQuestions) * 100;
+                this.progressBar.style.width = `${progress}%`;
+            }
+            
+            endGame() {
+                const percentage = (this.score / (this.totalQuestions * 10)) * 100;
+                let message = '';
+                
+                if (percentage >= 90) {
+                    message = `🏆 رائع جداً! حصلت على ${this.toArabicNumerals(this.score)} نقطة من ${this.toArabicNumerals(this.totalQuestions * 10)}!`;
+                } else if (percentage >= 70) {
+                    message = `👏 أحسنت! حصلت على ${this.toArabicNumerals(this.score)} نقطة من ${this.toArabicNumerals(this.totalQuestions * 10)}!`;
+                } else if (percentage >= 50) {
+                    message = `💪 جيد! حصلت على ${this.toArabicNumerals(this.score)} نقطة من ${this.toArabicNumerals(this.totalQuestions * 10)}. حاول مرة أخرى!`;
+                } else {
+                    message = `📚 تحتاج للمزيد من التدريب! حصلت على ${this.toArabicNumerals(this.score)} نقطة من ${this.toArabicNumerals(this.totalQuestions * 10)}.`;
+                }
+                
+                this.feedbackElement.innerHTML =
+                    `<div>${message}</div><button class="next-btn" onclick="location.reload()">العب مرة أخرى</button>`;
+                this.feedbackElement.className = 'feedback correct';
+            }
+            
+            switchTable(tableNumber) {
+                this.currentTable = tableNumber;
+                document.querySelectorAll('.table-btn').forEach(btn => btn.classList.remove('active'));
+                document.getElementById(`table${tableNumber}Btn`).classList.add('active');
+                this.restartGame();
+            }
+            
+            restartGame() {
+                this.score = 0;
+                this.currentQuestion = 1;
+                this.scoreElement.textContent = this.toArabicNumerals(0);
+                this.clearFeedback();
+                this.generateQuestion();
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            new MultiplicationGame();
+        });
+    </script>
+</body>
+</html>
